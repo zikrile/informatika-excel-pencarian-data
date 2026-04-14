@@ -5,6 +5,8 @@ import Sumifs from "./pages/Sumifs";
 import Countifs from "./pages/Countifs";
 import Pivot1D from "./pages/Pivot1D";
 import Pivot2D from "./pages/Pivot2D";
+import Vlookup from "./pages/Vlookup";
+import Hlookup from "./pages/Hlookup";
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState("home");
@@ -21,6 +23,10 @@ export default function App() {
         return <Pivot1D />;
       case "pivot2d":
         return <Pivot2D />;
+      case "vlookup":
+        return <Vlookup />;
+      case "hlookup":
+        return <Hlookup />;
       default:
         return <Home navigate={setCurrentPage} />;
     }

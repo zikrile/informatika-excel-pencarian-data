@@ -4,7 +4,7 @@ Aplikasi web interaktif ini dirancang untuk membantu pengguna mempelajari fungsi
 
 ## 📚 Materi yang Dicakup
 
-Aplikasi ini mencakup 4 topik utama:
+Aplikasi ini mencakup 6 topik utama:
 
 1. **SUMIFS**
    - Penjelasan tentang cara menjumlahkan data berdasarkan beberapa kriteria sekaligus.
@@ -18,13 +18,25 @@ Aplikasi ini mencakup 4 topik utama:
    - Contoh tabel data dan penerapan rumus.
    - Latihan soal interaktif.
 
-3. **Pivot Table 1 Dimensi**
+3. **VLOOKUP**
+   - Penjelasan tentang cara mencari data secara vertikal (berdasarkan kolom).
+   - Sintaks fungsi dan penjelasan argumen.
+   - Contoh tabel data dan penerapan rumus.
+   - Latihan soal interaktif.
+
+4. **HLOOKUP**
+   - Penjelasan tentang cara mencari data secara horizontal (berdasarkan baris).
+   - Sintaks fungsi dan penjelasan argumen.
+   - Contoh tabel data dan penerapan rumus.
+   - Latihan soal interaktif.
+
+5. **Pivot Table 1 Dimensi**
    - Pengenalan dasar Pivot Table.
    - Cara meringkas data menggunakan satu kategori (Rows).
    - Langkah-langkah pembuatan Pivot Table.
    - Latihan soal interaktif.
 
-4. **Pivot Table 2 Dimensi (Crosstab)**
+6. **Pivot Table 2 Dimensi (Crosstab)**
    - Penjelasan tentang tabulasi silang.
    - Cara meringkas data menggunakan dua kategori sekaligus (Rows dan Columns).
    - Langkah-langkah pembuatan Pivot Table 2D.

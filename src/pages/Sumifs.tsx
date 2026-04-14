@@ -29,31 +29,78 @@ export default function Sumifs() {
 
         <h3 className="text-xl font-semibold mt-8 mb-4">Contoh Penggunaan</h3>
         <p className="text-gray-700 mb-4">
-          Misalkan Anda memiliki data penjualan buah. Anda ingin menjumlahkan total penjualan "Apel" yang dilakukan oleh "Budi".
+          Berdasarkan tabel penjualan di bawah, kita ingin menjumlahkan <strong>Total</strong> pendapatan untuk item dengan <strong>Jenis "Makanan"</strong> yang <strong>Harga-nya lebih dari 2.000</strong>.
         </p>
         
         <div className="overflow-x-auto">
-          <table className="min-w-full bg-white border border-gray-200 rounded-lg">
-            <thead className="bg-gray-50">
+          <table className="min-w-full bg-white border border-gray-200 rounded-lg text-center">
+            <thead className="bg-blue-500 text-white">
               <tr>
-                <th className="px-4 py-2 border-b text-left text-sm font-semibold text-gray-600">Penjual</th>
-                <th className="px-4 py-2 border-b text-left text-sm font-semibold text-gray-600">Buah</th>
-                <th className="px-4 py-2 border-b text-left text-sm font-semibold text-gray-600">Jumlah (Kg)</th>
+                <th className="px-4 py-2 border border-gray-300">Kode (A)</th>
+                <th className="px-4 py-2 border border-gray-300">Nama Makanan (B)</th>
+                <th className="px-4 py-2 border border-gray-300">Jenis (C)</th>
+                <th className="px-4 py-2 border border-gray-300">Jumlah Terjual (D)</th>
+                <th className="px-4 py-2 border border-gray-300">Harga (E)</th>
+                <th className="px-4 py-2 border border-gray-300">Total (F)</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200">
-              <tr><td className="px-4 py-2">Budi</td><td className="px-4 py-2">Apel</td><td className="px-4 py-2">10</td></tr>
-              <tr><td className="px-4 py-2">Andi</td><td className="px-4 py-2">Jeruk</td><td className="px-4 py-2">15</td></tr>
-              <tr><td className="px-4 py-2">Budi</td><td className="px-4 py-2">Jeruk</td><td className="px-4 py-2">5</td></tr>
-              <tr><td className="px-4 py-2">Budi</td><td className="px-4 py-2">Apel</td><td className="px-4 py-2">20</td></tr>
+              <tr>
+                <td className="px-4 py-2 border border-gray-300">K01</td>
+                <td className="px-4 py-2 border border-gray-300">Keripik</td>
+                <td className="px-4 py-2 border border-gray-300">Makanan</td>
+                <td className="px-4 py-2 border border-gray-300">7</td>
+                <td className="px-4 py-2 border border-gray-300">3,000</td>
+                <td className="px-4 py-2 border border-gray-300">21,000</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-2 border border-gray-300">K02</td>
+                <td className="px-4 py-2 border border-gray-300">Biskuit</td>
+                <td className="px-4 py-2 border border-gray-300">Makanan</td>
+                <td className="px-4 py-2 border border-gray-300">5</td>
+                <td className="px-4 py-2 border border-gray-300">4,000</td>
+                <td className="px-4 py-2 border border-gray-300">20,000</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-2 border border-gray-300">K03</td>
+                <td className="px-4 py-2 border border-gray-300">Wafer</td>
+                <td className="px-4 py-2 border border-gray-300">Makanan</td>
+                <td className="px-4 py-2 border border-gray-300">6</td>
+                <td className="px-4 py-2 border border-gray-300">2,000</td>
+                <td className="px-4 py-2 border border-gray-300">12,000</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-2 border border-gray-300">K04</td>
+                <td className="px-4 py-2 border border-gray-300">Es Jeruk</td>
+                <td className="px-4 py-2 border border-gray-300">Minuman</td>
+                <td className="px-4 py-2 border border-gray-300">4</td>
+                <td className="px-4 py-2 border border-gray-300">4,000</td>
+                <td className="px-4 py-2 border border-gray-300">16,000</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-2 border border-gray-300">K05</td>
+                <td className="px-4 py-2 border border-gray-300">Teh Botol</td>
+                <td className="px-4 py-2 border border-gray-300">Minuman</td>
+                <td className="px-4 py-2 border border-gray-300">5</td>
+                <td className="px-4 py-2 border border-gray-300">5,000</td>
+                <td className="px-4 py-2 border border-gray-300">25,000</td>
+              </tr>
+              <tr>
+                <td className="px-4 py-2 border border-gray-300">K06</td>
+                <td className="px-4 py-2 border border-gray-300">Air Mineral</td>
+                <td className="px-4 py-2 border border-gray-300">Minuman</td>
+                <td className="px-4 py-2 border border-gray-300">8</td>
+                <td className="px-4 py-2 border border-gray-300">2,000</td>
+                <td className="px-4 py-2 border border-gray-300">16,000</td>
+              </tr>
             </tbody>
           </table>
         </div>
 
         <div className="bg-blue-50 p-4 rounded-lg border border-blue-100 mt-6">
           <p className="font-mono text-sm text-blue-800 mb-2">Rumus:</p>
-          <code className="text-blue-900 font-semibold">=SUMIFS(C2:C5, A2:A5, "Budi", B2:B5, "Apel")</code>
-          <p className="mt-2 text-blue-800"><strong>Hasil:</strong> 30 (10 + 20)</p>
+          <code className="text-blue-900 font-semibold">=SUMIFS(F2:F7, C2:C7, "Makanan", E2:E7, "&gt;2000")</code>
+          <p className="mt-2 text-blue-800"><strong>Hasil:</strong> 41,000 (Keripik 21,000 + Biskuit 20,000)</p>
         </div>
       </div>
 
@@ -61,7 +108,7 @@ export default function Sumifs() {
         <h3 className="text-2xl font-bold text-gray-900 mb-4">Latihan Soal</h3>
         <div className="bg-white p-6 rounded-lg border border-gray-200 shadow-sm">
           <p className="text-gray-800 font-medium mb-4">
-            Soal: Berdasarkan tabel data di atas, tuliskan rumus untuk menghitung total penjualan "Jeruk" yang dilakukan oleh "Budi"!
+            Soal: Berdasarkan tabel data di atas, tuliskan rumus untuk menghitung <strong>Total</strong> pendapatan dari <strong>"Minuman"</strong> yang <strong>Jumlah Terjualnya lebih dari atau sama dengan 5</strong>!
           </p>
           <button 
             onClick={() => setShowAnswer(!showAnswer)}
@@ -71,8 +118,8 @@ export default function Sumifs() {
           </button>
           {showAnswer && (
             <div className="mt-4 p-4 bg-green-50 border border-green-200 rounded-md">
-              <p className="font-mono text-green-800 font-semibold mb-1">=SUMIFS(C2:C5, A2:A5, "Budi", B2:B5, "Jeruk")</p>
-              <p className="text-green-700">Hasilnya adalah 5.</p>
+              <p className="font-mono text-green-800 font-semibold mb-1">=SUMIFS(F2:F7, C2:C7, "Minuman", D2:D7, "&gt;=5")</p>
+              <p className="text-green-700">Hasilnya adalah 41,000 (Teh Botol 25,000 + Air Mineral 16,000).</p>
             </div>
           )}
         </div>

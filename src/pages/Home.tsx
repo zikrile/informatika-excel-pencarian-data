@@ -1,4 +1,4 @@
-import { BookOpen } from "lucide-react";
+import { BookOpen, Search } from "lucide-react";
 
 export default function Home({ navigate }: { navigate: (page: string) => void }) {
   return (
@@ -8,12 +8,12 @@ export default function Home({ navigate }: { navigate: (page: string) => void })
           Belajar Informatika: Spreadsheet
         </h1>
         <p className="text-lg text-gray-600">
-          Pelajari fungsi lanjutan spreadsheet seperti SUMIFS, COUNTIFS, dan Pivot Table. 
+          Pelajari fungsi lanjutan spreadsheet seperti SUMIFS, COUNTIFS, VLOOKUP, HLOOKUP, dan Pivot Table. 
           Dilengkapi dengan materi dan latihan soal interaktif.
         </p>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-6">
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div 
           onClick={() => navigate('sumifs')}
           className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition cursor-pointer"
@@ -37,6 +37,32 @@ export default function Home({ navigate }: { navigate: (page: string) => void })
           <h2 className="text-xl font-semibold mb-2">Materi COUNTIFS</h2>
           <p className="text-gray-600">
             Pelajari cara menghitung data dengan banyak kriteria.
+          </p>
+        </div>
+
+        <div 
+          onClick={() => navigate('vlookup')}
+          className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition cursor-pointer"
+        >
+          <div className="w-12 h-12 bg-yellow-100 text-yellow-600 rounded-lg flex items-center justify-center mb-4">
+            <Search size={24} />
+          </div>
+          <h2 className="text-xl font-semibold mb-2">Materi VLOOKUP</h2>
+          <p className="text-gray-600">
+            Pelajari cara mencari data secara vertikal.
+          </p>
+        </div>
+
+        <div 
+          onClick={() => navigate('hlookup')}
+          className="bg-white p-6 rounded-xl shadow-sm border border-gray-200 hover:shadow-md transition cursor-pointer"
+        >
+          <div className="w-12 h-12 bg-red-100 text-red-600 rounded-lg flex items-center justify-center mb-4">
+            <Search size={24} />
+          </div>
+          <h2 className="text-xl font-semibold mb-2">Materi HLOOKUP</h2>
+          <p className="text-gray-600">
+            Pelajari cara mencari data secara horizontal.
           </p>
         </div>
 

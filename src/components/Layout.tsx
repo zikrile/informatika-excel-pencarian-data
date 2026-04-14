@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Menu, Home, BookOpen } from "lucide-react";
+import { Menu, Home, BookOpen, Search } from "lucide-react";
 import { cn } from "../lib/utils";
 
 export default function Layout({ children, currentPage, navigate }: { children: React.ReactNode, currentPage: string, navigate: (page: string) => void }) {
@@ -9,6 +9,8 @@ export default function Layout({ children, currentPage, navigate }: { children: 
     { id: 'home', label: 'Beranda', icon: Home },
     { id: 'sumifs', label: 'Materi: SUMIFS', icon: BookOpen },
     { id: 'countifs', label: 'Materi: COUNTIFS', icon: BookOpen },
+    { id: 'vlookup', label: 'Materi: VLOOKUP', icon: Search },
+    { id: 'hlookup', label: 'Materi: HLOOKUP', icon: Search },
     { id: 'pivot1d', label: 'Pivot Table 1D', icon: BookOpen },
     { id: 'pivot2d', label: 'Pivot Table 2D', icon: BookOpen },
   ];
@@ -25,13 +27,13 @@ export default function Layout({ children, currentPage, navigate }: { children: 
 
       {/* Sidebar */}
       <aside className={cn(
-        "fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-gray-200 transform transition-transform duration-200 ease-in-out md:translate-x-0 md:static md:flex-shrink-0",
+        "fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-gray-200 transform transition-transform duration-200 ease-in-out md:translate-x-0 md:static md:flex-shrink-0 flex flex-col",
         isSidebarOpen ? "translate-x-0" : "-translate-x-full"
       )}>
         <div className="h-16 flex items-center px-6 border-b border-gray-200">
           <h2 className="text-xl font-bold text-blue-600">Informatika</h2>
         </div>
-        <nav className="p-4 space-y-1">
+        <nav className="p-4 space-y-1 flex-1 overflow-y-auto">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = currentPage === item.id;
